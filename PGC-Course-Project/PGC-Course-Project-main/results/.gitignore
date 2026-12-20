@@ -1,0 +1,30 @@
+
+# Python virtual environments
+venv/
+venv_cuda/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Dataset files (keep the sample test image)
+datasets/*
+!datasets/test_image.jpg
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

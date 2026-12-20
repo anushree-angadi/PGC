@@ -1,0 +1,59 @@
+# Multi-Model GPU Inference with Fair Scheduling
+## Benchmark Results
+
+**Hardware:** NVIDIA GeForce RTX 5060 Ti  
+**Execution device:** CUDA  
+**Models tested:**
+- EfficientNet-B0 — Image Classification
+- YOLO11s — Object Detection
+- DistilBERT — Sentiment Analysis
+
+### 1. Experimental Workload
+
+| Parameter | Value |
+|---|---:|
+| Scheduling algorithms | 3 |
+| Requests per algorithm | 300 |
+| EfficientNet requests | 100 |
+| YOLO requests | 100 |
+| DistilBERT requests | 100 |
+| Total requests across experiments | 900 |
+
+All requests were submitted together with identical arrival timestamps.
+
+### 2. Benchmark Results
+
+| Metric | FCFS | Round Robin | Fair Scheduling |
+|---|---:|---:|---:|
+| Average waiting time (s) | 2.505428 | 1.621234 | 1.338607 |
+| Average inference latency (s) | 0.012249 | 0.010417 | 0.010313 |
+| Overall throughput (requests/s) | 81.572 | 95.873 | 96.774 |
+| Jain's Fairness Index | 0.6504 | 0.7094 | 0.6819 |
+| Average GPU utilization (%) | 12.20 | 14.77 | 17.14 |
+| Average GPU memory (MiB) | 1442.68 | 1518.00 | 1518.00 |
+| Peak GPU memory (MiB) | 1511.00 | 1518.00 | 1518.00 |
+| Total execution time (s) | 3.678 | 3.129 | 3.100 |
+
+### 3. Per-Model Service Rate
+
+| Model | FCFS | Round Robin | Fair Scheduling |
+|---|---:|---:|---:|
+| EfficientNet | 57.676 | 69.866 | 68.996 |
+| YOLO | 64.385 | 76.823 | 77.780 |
+| DistilBERT | 257.945 | 255.103 | 278.758 |
+
+*Unit: requests per second of cumulative inference service time.*
+
+### 4. Performance Improvements Over FCFS
+
+| Metric | Round Robin | Fair Scheduling |
+|---|---:|---:|
+| Waiting time reduction | 35.3% | 46.6% |
+| Inference latency reduction | 14.9% | 15.8% |
+| Throughput improvement | 17.5% | 18.6% |
+
+### 5. Result Analysis
+
+- FCFS processes requests in arrival order and produced the highest average waiting time.
+- Round Robin reduced waiting time and improved throughput. It achieved the highest Jain's Fairness Index of 0.7094.
+- Fair Scheduling achieved the lowest average waiting time of 1.338607 seconds, lowest average
