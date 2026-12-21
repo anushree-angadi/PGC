@@ -1,6 +1,6 @@
 # Experiment 7 — Profiling and GPU Utilization
 
-**Repository:** [Parth-Karpe/PGC_Experiment_7](https://github.com/Parth-Karpe/PGC_Experiment_7)  
+ 
 **Working directory:** `Experiment7/`
 
 ## Objective
