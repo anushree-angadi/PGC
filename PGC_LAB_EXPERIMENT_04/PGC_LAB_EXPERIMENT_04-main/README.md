@@ -47,6 +47,6 @@ See the [performance analysis](results/performance_analysis.md) and [timing data
 
 The screenshots show build commands for `false_sharing.c`, `numa_sweep.c`, and `compare_numa.c`. The original C files and terminal logs were unavailable for this publication.
 
-**Author** · Parth Karpe
+**Author** · Anushree Angadi
 
 **Course** · Parallel and GPU Computing Laboratory
