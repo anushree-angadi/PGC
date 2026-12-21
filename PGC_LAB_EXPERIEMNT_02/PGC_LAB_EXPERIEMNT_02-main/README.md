@@ -175,6 +175,6 @@ make
 ---
 
 ## 👨‍💻 Author & Course Details
-* **Author:** Parth Karpe
+* **Author:** Anushree Angadi
 * **Course:** Parallel and GPU Computing (PGC) Laboratory
-* **Repository:** [Parth-Karpe/PGC_LAB_EXPERIEMNT_02](https://github.com/Parth-Karpe/PGC_LAB_EXPERIEMNT_02)
+
